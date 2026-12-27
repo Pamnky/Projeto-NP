@@ -23,36 +23,38 @@ body:not(.escuro) button{background:#fff;color:#111;border-color:#c9c9c9}
 #tabs button{height:44px;padding:0;font-size:11px;font-weight:800}
 #tabs button.rest{opacity:.65;border-style:dashed}
 #tabs .on,header{background:#6b2fd6;color:#fff;border-color:#111}
-.escuro #tabs .on{background:#6b2fd6;border-color:#fff}
+body:not(.escuro) #tabs .on{background:#6b2fd6;color:#fff;border-color:#111}
+.escuro #tabs .on{background:#6b2fd6;color:#fff;border-color:#fff}
 .acao{width:38px;height:44px;padding:0;font-size:16px;border-color:#111}
 .escuro .acao{border-color:#fff}
 #modo{background:#111;color:#fff}
+body:not(.escuro) #modo{background:#111;color:#fff;border-color:#111}
 .escuro #modo{background:#fff;color:#111}
-#zerar{background:#58cc02;color:#111;border-color:#2e7d00;font-weight:800}
-.escuro #zerar{background:#58cc02;color:#111;border-color:#fff}
+#zerar,.escuro #zerar,body:not(.escuro) #zerar{background:#58cc02;color:#111;border-color:#2e7d00;font-weight:800}
 #stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .card{background:#f5f3ff;border:2px solid #ddd;border-radius:14px;padding:8px;text-align:center}
 body:not(.escuro) .card{background:#fff;border-color:#c9c9c9}
 .escuro .card{background:#1c1c1c;border-color:#333}
 .card b{display:block;font-size:20px;color:#6b2fd6}
 .escuro .card b{color:#c3a6ff}
-.card small{font-size:11px;color:#555;font-weight:700}
+.card small{font-size:11px;color:#111;font-weight:700}
 .escuro .card small{color:#bbb}
 header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-radius:16px}
-h1{margin:0;font-size:21px}
-header small{display:block;font-size:12px;opacity:.92;font-weight:600}
-.concluir-btn{background:#58cc02;color:#111;border:2px solid #111;border-bottom-width:4px;border-radius:12px;padding:8px 10px;font-weight:800;font-size:12px;white-space:nowrap}
+h1{margin:0;font-size:21px;color:#fff}
+header small,body:not(.escuro) header small,.escuro header small{display:block;font-size:12px;color:#fff;opacity:1;font-weight:700}
+.concluir-btn,body:not(.escuro) .concluir-btn,.escuro .concluir-btn{background:#58cc02;color:#111;border:2px solid #111;border-bottom-width:4px;border-radius:12px;padding:8px 10px;font-weight:800;font-size:12px;white-space:nowrap}
 
 #lista{display:flex;flex-direction:column;gap:8px;position:relative}
 .ex-wrap{display:flex;flex-direction:column;gap:6px}
 .ex{display:flex;gap:10px;align-items:center;text-align:left;padding:10px 12px;width:100%;user-select:none;-webkit-user-select:none;touch-action:manipulation;transition:transform .12s,opacity .12s,box-shadow .12s}
 .ex.ok{background:#eaffd9;border-color:#58cc02}
+body:not(.escuro) .ex.ok{background:#eaffd9;border-color:#43a000;color:#111}
 .escuro .ex.ok{background:#1d3a0c;border-color:#58cc02}
 .n{flex:1;font-weight:800}
 .r{text-align:right;font-weight:800;color:#6b2fd6;min-width:74px;font-size:13px}
 .escuro .r{color:#c3a6ff}
 small{display:block;font-size:12px;color:#555}
-body:not(.escuro) small,body:not(.escuro) .dica{color:#333}
+body:not(.escuro) small,body:not(.escuro) .dica{color:#111}
 .escuro small{color:#bbb}
 .grip{display:none;font-size:18px;font-weight:900;opacity:.65;padding:0 2px}
 
@@ -85,7 +87,7 @@ body:not(.escuro) .serie-item.done{background:#eefce3;border-color:#43a000}
 .escuro .serie-item.done{background:#1d3a0c;border-color:#58cc02}
 .serie-timer{font-variant-numeric:tabular-nums;color:#c96a00;font-size:13px;min-width:44px;text-align:right}
 .escuro .serie-timer{color:#ffb84d}
-.serie-hint{font-size:10px;opacity:.7;font-weight:600}
+.serie-hint{font-size:10px;opacity:.75;font-weight:600}
 
 /* Modo de reordenação (segurar 1,5s para tremer) */
 @keyframes treme{
@@ -134,8 +136,8 @@ body.reordenando .ex.arrastando{
 }
 #barra-ordem.ativo{display:flex}
 #barra-ordem button{flex:1;max-width:220px;padding:10px;font-weight:800;border-color:#fff}
-#btn-confirmar-ordem{background:#58cc02;color:#111;border-color:#2e7d00}
-#btn-cancelar-ordem{background:#222;color:#fff;border-color:#666}
+#btn-confirmar-ordem,body:not(.escuro) #btn-confirmar-ordem,.escuro #btn-confirmar-ordem{background:#58cc02;color:#111;border-color:#2e7d00}
+#btn-cancelar-ordem,body:not(.escuro) #btn-cancelar-ordem,.escuro #btn-cancelar-ordem{background:#222;color:#fff;border-color:#666}
 
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.68);display:none;align-items:flex-end;justify-content:center;padding:8px;z-index:20}
 .modal.aberto{display:flex}
@@ -159,11 +161,11 @@ body:not(.escuro) .perfil-item.ativo{background:#f3efff;border-color:#6b2fd6}
 .mini-btns button{padding:5px 8px;border-radius:9px;border-bottom-width:2px;font-size:12px;font-weight:800}
 .linha-btns{display:flex;gap:8px;flex-wrap:wrap}
 .linha-btns button{flex:1;min-width:110px;padding:10px;font-weight:800}
-.prim{background:#6b2fd6;color:#fff;border-color:#111}
-.escuro .prim{background:#6b2fd6;border-color:#fff}
-.sec{background:#eef8e6;color:#1b5e00;border-color:#58cc02;font-weight:800;padding:10px}
+.prim,body:not(.escuro) .prim,.escuro .prim{background:#6b2fd6;color:#fff;border-color:#111}
+.escuro .prim{border-color:#fff}
+.sec,body:not(.escuro) .sec{background:#eef8e6;color:#1b5e00;border-color:#58cc02;font-weight:800;padding:10px}
 .escuro .sec{background:#1d3a0c;color:#b9ff85}
-.perigo{background:#ffecec;color:#a00;border-color:#d66}
+.perigo,body:not(.escuro) .perigo{background:#ffecec;color:#a00;border-color:#d66}
 .escuro .perigo{background:#3a1616;color:#ff9a9a;border-color:#a33}
 .dica{font-size:12px;color:#555;margin:0}
 .escuro .dica{color:#bbb}
@@ -182,4 +184,794 @@ body:not(.escuro) .perfil-item.ativo{background:#f3efff;border-color:#6b2fd6}
     <button id="perfis-btn" class="acao" aria-label="Perfis e compartilhar">👥</button>
     <button id="editar" class="acao" aria-label="Editar perfil e treinos">✎</button>
     <button id="modo" class="acao" aria-label="Alternar modo claro e escuro">☾</button>
-    <button id="zerar" class="acao" aria-label="
+    <button id="zerar" class="acao" aria-label="Resetar marcações da semana">↻</button>
+  </div>
+
+  <div id="stats">
+    <div class="card"><b id="st-jornada">—</b><small id="st-jornada-lbl">Aguardando 1º</small></div>
+    <div class="card"><b id="st-feitos">0</b><small>Dias treinados</small></div>
+    <div class="card"><b id="st-off">0</b><small>Sem treinar</small></div>
+  </div>
+
+  <header>
+    <div>
+      <small id="owner-lbl"></small>
+      <h1 id="dia"></h1>
+      <small id="subtitulo"></small>
+    </div>
+    <button id="concluir" class="concluir-btn">Concluir dia</button>
+  </header>
+
+  <div id="status-msg" class="status-msg"></div>
+  <div id="lista"></div>
+</main>
+
+<div id="barra-ordem">
+  <button id="btn-cancelar-ordem" type="button">Cancelar</button>
+  <button id="btn-confirmar-ordem" type="button">Confirmar ordem</button>
+</div>
+
+<!-- MODAL PERFIS (ATÉ 3 + COMPARTILHAR) -->
+<div id="modal-perfis" class="modal" role="dialog" aria-modal="true">
+  <div class="box">
+    <h2 style="margin:0;font-size:18px">Perfis (máx. 3)</h2>
+    <p class="dica">Cada perfil tem sua própria tabela de treinos e contagem.</p>
+    <div id="lista-perfis" style="display:flex;flex-direction:column;gap:8px"></div>
+
+    <div class="linha-btns">
+      <button id="btn-novo-perfil" class="sec" type="button">+ Novo perfil</button>
+      <button id="btn-fechar-perfis" type="button">Fechar</button>
+    </div>
+
+    <div>
+      <label for="inp-import-link">Importar perfil por link ou código</label>
+      <div class="linha-btns">
+        <input id="inp-import-link" type="text" placeholder="Cole o link compartilhado aqui" style="flex:2">
+        <button id="btn-importar" class="prim" type="button" style="flex:1">Importar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL EDITAR TREINO DO DIA -->
+<div id="modal" class="modal" role="dialog" aria-modal="true">
+  <div class="box">
+    <h2 style="margin:0;font-size:18px">Editar Treino</h2>
+    <div>
+      <label for="inp-nome">Nome do perfil</label>
+      <input id="inp-nome" type="text" placeholder="NP-NewUser">
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <label for="inp-dia-label">Nome curto do dia</label>
+        <input id="inp-dia-label" type="text" placeholder="Ex.: Seg ou Treino A">
+      </div>
+      <div>
+        <label for="inp-dia-titulo">Título do treino</label>
+        <input id="inp-dia-titulo" type="text" placeholder="Ex.: Peito e tríceps">
+      </div>
+    </div>
+
+    <label class="check-inline">
+      <input id="inp-is-treino" type="checkbox">
+      <span>Este dia é dia de treino (desmarque para Descanso)</span>
+    </label>
+
+    <div id="editor-exs" style="display:flex;flex-direction:column;gap:8px"></div>
+
+    <button id="btn-add-ex" class="sec" type="button">+ Adicionar exercício</button>
+
+    <datalist id="locais-sugeridos">
+      <option value="Halteres">
+      <option value="Barra">
+      <option value="Máquina">
+      <option value="Polia">
+      <option value="Smith">
+      <option value="Banco">
+      <option value="Peso corporal">
+      <option value="Casa">
+      <option value="Academia">
+      <option value="Parque / Ar livre">
+    </datalist>
+
+    <div class="linha-btns">
+      <button id="btn-salvar" class="prim" type="button">Salvar tudo</button>
+      <button id="btn-fechar" type="button">Fechar</button>
+    </div>
+
+    <div class="linha-btns">
+      <button id="btn-reset-contagem" class="perigo" type="button">Zerar contagem</button>
+      <button id="btn-reset-modelo" class="perigo" type="button">Limpar dias</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const MAX_PERFIS = 3;
+const STORE_KEY = 'np_perfis_v3';
+const $ = id => document.getElementById(id);
+
+function novoPerfilObj(nome = "NP-NewUser"){
+  return {
+    id: 'p_' + Date.now() + '_' + Math.floor(Math.random()*9999),
+    owner: nome,
+    days: [
+      {s:"Seg",d:"Dia 1",t:"Treino 1",treino:true,ex:[]},
+      {s:"Ter",d:"Dia 2",t:"Treino 2",treino:true,ex:[]},
+      {s:"Qua",d:"Dia 3",t:"Treino 3",treino:true,ex:[]},
+      {s:"Qui",d:"Dia 4",t:"Treino 4",treino:true,ex:[]},
+      {s:"Sex",d:"Dia 5",t:"Treino 5",treino:true,ex:[]},
+      {s:"Sáb",d:"Dia 6",t:"Treino 6",treino:true,ex:[]},
+      {s:"Dom",d:"Desc.",t:"Descanso",treino:false,ex:[]}
+    ],
+    done: {},
+    seriesDone: {},
+    startDate: null,
+    history: [],
+    nextDay: 0
+  };
+}
+
+function hojeISO(){
+  const d = new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function diffDias(isoA, isoB){
+  const a = new Date(isoA+'T00:00:00');
+  const b = new Date(isoB+'T00:00:00');
+  return Math.max(0, Math.round((b - a) / 86400000));
+}
+
+function loadStore(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(raw){
+      const p = JSON.parse(raw);
+      if(Array.isArray(p.profiles) && p.profiles.length > 0) return p;
+    }
+  }catch(e){}
+  const inicial = novoPerfilObj("NP-NewUser");
+  return { activeId: inicial.id, escuro: false, profiles: [inicial] };
+}
+
+let store = loadStore();
+let cur = 0;
+let openExKey = null;
+let timers = {};
+let askZerar = false;
+let draftExs = [];
+
+let reorderMode = false;
+let reorderList = [];
+let dragIdx = -1;
+let holdTimer = null;
+let dragStartY = 0;
+let suppressClick = false;
+
+function perfilAtivo(){
+  let p = store.profiles.find(x => x.id === store.activeId);
+  if(!p){ p = store.profiles[0]; store.activeId = p.id; }
+  if(!p.seriesDone) p.seriesDone = {};
+  if(!p.done) p.done = {};
+  return p;
+}
+
+function save(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(store)); }catch(e){}
+}
+
+function encodePerfil(p){
+  const json = JSON.stringify({ owner: p.owner, days: p.days });
+  return btoa(unescape(encodeURIComponent(json)));
+}
+function decodePerfil(str){
+  let code = str.trim();
+  const idx = code.indexOf('#perfil=');
+  if(idx >= 0) code = code.slice(idx + 8);
+  const raw = decodeURIComponent(escape(atob(code)));
+  const obj = JSON.parse(raw);
+  if(!obj || !Array.isArray(obj.days) || obj.days.length !== 7) throw new Error('inválido');
+  const p = novoPerfilObj(obj.owner || 'NP-NewUser');
+  p.days = obj.days;
+  return p;
+}
+
+function checarImportNaURL(){
+  if(location.hash && location.hash.startsWith('#perfil=')){
+    try{
+      const imp = decodePerfil(location.hash);
+      if(store.profiles.length >= MAX_PERFIS){
+        alert("Você já tem 3 perfis salvos. Apague um em 👥 para importar " + imp.owner + ".");
+      } else if(confirm("Importar o perfil compartilhado \"" + imp.owner + "\"?")){
+        store.profiles.push(imp);
+        store.activeId = imp.id;
+        save();
+      }
+      history.replaceState(null, '', location.pathname + location.search);
+    }catch(e){}
+  }
+}
+
+function proximoDiaTreino(p, fromIdx){
+  for(let step = 1; step <= p.days.length; step++){
+    const idx = (fromIdx + step) % p.days.length;
+    if(p.days[idx].treino) return idx;
+  }
+  return (fromIdx + 1) % p.days.length;
+}
+
+function concluirDiaAtual(){
+  const p = perfilAtivo();
+  const hj = hojeISO();
+  if(!p.startDate) p.startDate = hj;
+  if(!p.history.includes(hj)) p.history.push(hj);
+  p.days[cur].ex.forEach((e, k) => {
+    p.done[cur+'-'+k] = true;
+    const totalS = Math.max(1, parseInt(e.series, 10) || 1);
+    for(let s = 0; s < totalS; s++) p.seriesDone[cur+'-'+k+'-'+s] = true;
+  });
+  p.nextDay = proximoDiaTreino(p, cur);
+  save();
+  draw("Treino concluído! Próximo dia sugerido: " + p.days[p.nextDay].d + ".");
+}
+
+function pararTimer(sKey){
+  if(timers[sKey]){
+    clearInterval(timers[sKey].id);
+    delete timers[sKey];
+  }
+}
+
+function iniciarOuReiniciarTimer(sKey, segundos){
+  pararTimer(sKey);
+  const seg = Math.max(5, parseInt(segundos, 10) || 60);
+  timers[sKey] = {
+    left: seg,
+    total: seg,
+    id: setInterval(() => {
+      if(!timers[sKey]) return;
+      timers[sKey].left--;
+      const el = document.querySelector(`[data-timer="${sKey}"]`);
+      if(el) el.textContent = formatSeg(timers[sKey].left);
+      if(timers[sKey].left <= 0){
+        pararTimer(sKey);
+        if(navigator.vibrate) try{ navigator.vibrate([120,80,120]); }catch(e){}
+        const box = document.querySelector(`[data-skey="${sKey}"]`);
+        if(box) box.classList.remove('running');
+        if(el) el.textContent = 'Pronto!';
+      }
+    }, 1000)
+  };
+  draw();
+}
+
+function concluirSerie(exIdx, sIdx, totalSeries){
+  const p = perfilAtivo();
+  const exKey = cur + '-' + exIdx;
+  const sKey = exKey + '-' + sIdx;
+  pararTimer(sKey);
+  p.seriesDone[sKey] = true;
+
+  let feitas = 0;
+  for(let s = 0; s < totalSeries; s++){
+    if(p.seriesDone[exKey + '-' + s]) feitas++;
+  }
+  if(feitas === totalSeries){
+    p.done[exKey] = true;
+    const diaObj = p.days[cur];
+    const todosFeitos = diaObj.ex.length > 0 && diaObj.ex.every((_, idx) => !!p.done[cur+'-'+idx]);
+    save();
+    if(todosFeitos){
+      concluirDiaAtual();
+      return;
+    }
+  } else {
+    save();
+  }
+  draw();
+}
+
+function formatSeg(s){
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return m > 0 ? `${m}:${String(r).padStart(2,'0')}` : `${r}s`;
+}
+
+function ativarReordenacao(){
+  const p = perfilAtivo();
+  if(reorderMode) return;
+  const exs = p.days[cur].ex || [];
+  if(exs.length < 2) return;
+  reorderMode = true;
+  openExKey = null;
+  reorderList = exs.map((e, k) => ({ ex: e, ok: !!p.done[cur+'-'+k] }));
+  document.body.classList.add('reordenando');
+  $('barra-ordem').classList.add('ativo');
+  if(navigator.vibrate) try{ navigator.vibrate(25); }catch(e){}
+  draw("Arraste os exercícios para mudar a ordem e toque em Confirmar.");
+}
+
+function encerrarReordenacao(confirmar){
+  const p = perfilAtivo();
+  if(confirmar){
+    p.days[cur].ex = reorderList.map(i => i.ex);
+    reorderList.forEach((i, k) => {
+      if(i.ok) p.done[cur+'-'+k] = true;
+      else delete p.done[cur+'-'+k];
+    });
+    save();
+  }
+  reorderMode = false;
+  dragIdx = -1;
+  reorderList = [];
+  document.body.classList.remove('reordenando');
+  $('barra-ordem').classList.remove('ativo');
+  draw(confirmar ? "Nova ordem salva!" : "Reordenação cancelada.");
+}
+
+$('btn-confirmar-ordem').onclick = () => encerrarReordenacao(true);
+$('btn-cancelar-ordem').onclick = () => encerrarReordenacao(false);
+
+function moverNoArraste(clientY){
+  if(dragIdx < 0) return;
+  const cards = Array.from($('lista').querySelectorAll('.ex'));
+  for(let k = 0; k < cards.length; k++){
+    if(k === dragIdx) continue;
+    const rect = cards[k].getBoundingClientRect();
+    const meio = rect.top + rect.height / 2;
+    if((dragIdx < k && clientY > meio) || (dragIdx > k && clientY < meio)){
+      const [item] = reorderList.splice(dragIdx, 1);
+      reorderList.splice(k, 0, item);
+      dragIdx = k;
+      renderLista(true);
+      break;
+    }
+  }
+}
+
+function renderLista(preserveDragging=false){
+  const p = perfilAtivo();
+  const L = $('lista');
+  const diaObj = p.days[cur];
+  const itens = reorderMode
+    ? reorderList
+    : diaObj.ex.map((e, k) => ({ ex: e, ok: !!p.done[cur+'-'+k] }));
+
+  if(!diaObj.treino){
+    L.innerHTML = '<p class="dica" style="text-align:center">Dia marcado como descanso. Toque em ✎ para alterar.</p>';
+  } else if(!itens.length){
+    L.innerHTML = '<p class="dica" style="text-align:center">Nenhum exercício cadastrado. Toque em ✎ para adicionar.</p>';
+  } else {
+    L.innerHTML = '';
+  }
+
+  let n = 0;
+  itens.forEach((item, k) => {
+    const e = item.ex;
+    const ok = item.ok;
+    const exKey = cur + '-' + k;
+    if(ok) n++;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'ex-wrap';
+
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ex' + (ok ? ' ok' : '') + (reorderMode && preserveDragging && k === dragIdx ? ' arrastando' : '');
+    const meta = [e.f, e.obs].filter(Boolean).join(' • ');
+    const totalSeries = Math.max(1, parseInt(e.series, 10) || 1);
+    const descSeg = Math.max(5, parseInt(e.descanso, 10) || 60);
+    const volume = `${totalSeries}x ${e.reps || ''}`.trim();
+    b.innerHTML = `<span class="grip">☰</span><b>${ok ? '✓' : k+1}</b><span class="n">${e.n}<small>${meta}</small></span><span class="r">${volume}<small>${descSeg}s desc.</small></span>`;
+
+    b.addEventListener('pointerdown', ev => {
+      if(diaObj.ex.length < 2) return;
+      dragStartY = ev.clientY;
+      if(reorderMode){
+        dragIdx = k;
+        suppressClick = true;
+        b.classList.add('arrastando');
+        try{ b.setPointerCapture(ev.pointerId); }catch(err){}
+        return;
+      }
+      holdTimer = setTimeout(() => {
+        suppressClick = true;
+        dragIdx = k;
+        ativarReordenacao();
+        try{ b.setPointerCapture(ev.pointerId); }catch(err){}
+      }, 1500);
+    });
+
+    b.addEventListener('pointermove', ev => {
+      if(holdTimer && Math.abs(ev.clientY - dragStartY) > 10){
+        clearTimeout(holdTimer);
+        holdTimer = null;
+      }
+      if(reorderMode && dragIdx >= 0){
+        ev.preventDefault();
+        moverNoArraste(ev.clientY);
+      }
+    });
+
+    const soltar = () => {
+      if(holdTimer){ clearTimeout(holdTimer); holdTimer = null; }
+      if(reorderMode && dragIdx >= 0){
+        dragIdx = -1;
+        renderLista(false);
+      }
+    };
+    b.addEventListener('pointerup', soltar);
+    b.addEventListener('pointercancel', soltar);
+
+    b.onclick = () => {
+      if(suppressClick || reorderMode){
+        suppressClick = false;
+        return;
+      }
+      openExKey = (openExKey === exKey) ? null : exKey;
+      draw();
+    };
+
+    wrap.append(b);
+
+    if(!reorderMode && openExKey === exKey){
+      const sb = document.createElement('div');
+      sb.className = 'series-box';
+      for(let s = 0; s < totalSeries; s++){
+        const sKey = exKey + '-' + s;
+        const sDone = !!p.seriesDone[sKey];
+        const tObj = timers[sKey];
+        const sEl = document.createElement('div');
+        sEl.className = 'serie-item' + (sDone ? ' done' : '') + (tObj ? ' running' : '');
+        sEl.dataset.skey = sKey;
+        sEl.innerHTML = `
+          <span>${sDone ? '✓ ' : ''}Série ${s+1} de ${totalSeries}</span>
+          <span class="serie-hint">${sDone ? 'Concluída' : '← reinicia • → conclui'}</span>
+          <span class="serie-timer" data-timer="${sKey}">${tObj ? formatSeg(tObj.left) : (sDone ? 'OK' : descSeg+'s')}</span>
+        `;
+
+        let sx = 0, moved = false;
+        sEl.addEventListener('pointerdown', ev => { sx = ev.clientX; moved = false; });
+        sEl.addEventListener('pointermove', ev => {
+          const dx = ev.clientX - sx;
+          if(Math.abs(dx) > 10){
+            moved = true;
+            sEl.style.transform = `translateX(${Math.max(-90, Math.min(90, dx))}px)`;
+          }
+        });
+        const finishSwipe = ev => {
+          const dx = ev.clientX - sx;
+          sEl.style.transform = '';
+          if(dx > 55){
+            concluirSerie(k, s, totalSeries);
+          } else if(dx < -55){
+            delete p.seriesDone[sKey];
+            delete p.done[exKey];
+            save();
+            iniciarOuReiniciarTimer(sKey, descSeg);
+          } else if(!moved){
+            if(!sDone) iniciarOuReiniciarTimer(sKey, descSeg);
+          }
+        };
+        sEl.addEventListener('pointerup', finishSwipe);
+        sEl.addEventListener('pointercancel', () => { sEl.style.transform = ''; });
+
+        sb.append(sEl);
+      }
+      wrap.append(sb);
+    }
+
+    L.append(wrap);
+  });
+
+  $('cheio').style.width = (itens.length ? 100 * n / itens.length : 0) + '%';
+}
+
+function draw(msg=""){
+  const p = perfilAtivo();
+  document.title = p.owner || "NP-NewUser";
+  document.body.classList.toggle('escuro', !!store.escuro);
+  $('modo').textContent = store.escuro ? '☀' : '☾';
+
+  const hj = hojeISO();
+  const feitos = p.history.length;
+  if(p.startDate){
+    const jornada = diffDias(p.startDate, hj) + 1;
+    const ultimo = p.history[p.history.length - 1] || p.startDate;
+    const semTreinar = diffDias(ultimo, hj);
+    $('st-jornada').textContent = jornada;
+    $('st-jornada-lbl').textContent = 'Dia da jornada';
+    $('st-off').textContent = semTreinar;
+  } else {
+    $('st-jornada').textContent = '—';
+    $('st-jornada-lbl').textContent = 'Aguardando 1º';
+    $('st-off').textContent = 0;
+  }
+  $('st-feitos').textContent = feitos;
+
+  const tabs = $('tabs');
+  tabs.innerHTML = '';
+  p.days.forEach((x, k) => {
+    const b = document.createElement('button');
+    b.textContent = x.s || ('D'+(k+1));
+    b.className = (k === cur ? 'on ' : '') + (!x.treino ? 'rest' : '');
+    b.onclick = () => { if(reorderMode) return; cur = k; openExKey = null; askZerar = false; draw(); };
+    tabs.append(b);
+  });
+
+  const diaObj = p.days[cur];
+  $('owner-lbl').textContent = p.owner || 'NP-NewUser';
+  $('dia').textContent = diaObj.d || ('Dia '+(cur+1));
+  const tag = !diaObj.treino ? ' • Descanso' : (cur === p.nextDay ? ' • Sugerido' : '');
+  $('subtitulo').textContent = (diaObj.t || '') + tag;
+  $('zerar').textContent = askZerar ? '✓' : '↻';
+  $('status-msg').textContent = msg;
+
+  renderLista(false);
+}
+
+function renderPerfis(){
+  const wrap = $('lista-perfis');
+  wrap.innerHTML = '';
+  store.profiles.forEach(p => {
+    const ativo = p.id === store.activeId;
+    const div = document.createElement('div');
+    div.className = 'perfil-item' + (ativo ? ' ativo' : '');
+    div.innerHTML = `
+      <div class="ex-top">
+        <b>${escapeAttr(p.owner)}${ativo ? ' (ativo)' : ''}</b>
+        <div class="mini-btns">
+          ${!ativo ? `<button type="button" data-act="usar">Usar</button>` : ''}
+          <button type="button" data-act="share">Compartilhar</button>
+          <button type="button" data-act="del" class="perigo">Apagar</button>
+        </div>
+      </div>
+      <small>${p.history.length} dia(s) treinados • ${p.days.filter(d=>d.treino).length} dias de treino</small>
+    `;
+    const btnUsar = div.querySelector('[data-act="usar"]');
+    if(btnUsar) btnUsar.onclick = () => {
+      store.activeId = p.id;
+      cur = p.nextDay || 0;
+      openExKey = null;
+      save();
+      renderPerfis();
+      draw("Perfil alterado para " + p.owner + ".");
+    };
+    div.querySelector('[data-act="share"]').onclick = async () => {
+      const link = location.origin + location.pathname + '#perfil=' + encodePerfil(p);
+      try{
+        await navigator.clipboard.writeText(link);
+        alert("Link de compartilhamento copiado! Envie para outra pessoa.");
+      }catch(e){
+        prompt("Copie o link abaixo para compartilhar:", link);
+      }
+    };
+    div.querySelector('[data-act="del"]').onclick = () => {
+      if(store.profiles.length <= 1){
+        alert("Precisa existir pelo menos 1 perfil. Você pode limpar os dias em ✎.");
+        return;
+      }
+      if(!confirm("Apagar o perfil \"" + p.owner + "\"?")) return;
+      store.profiles = store.profiles.filter(x => x.id !== p.id);
+      if(store.activeId === p.id) store.activeId = store.profiles[0].id;
+      cur = 0;
+      save();
+      renderPerfis();
+      draw("Perfil apagado.");
+    };
+    wrap.append(div);
+  });
+  $('btn-novo-perfil').disabled = store.profiles.length >= MAX_PERFIS;
+}
+
+$('perfis-btn').onclick = () => { renderPerfis(); $('modal-perfis').classList.add('aberto'); };
+$('btn-fechar-perfis').onclick = () => $('modal-perfis').classList.remove('aberto');
+$('btn-novo-perfil').onclick = () => {
+  if(store.profiles.length >= MAX_PERFIS) return;
+  const nome = prompt("Nome do novo perfil:", "Perfil " + (store.profiles.length + 1));
+  if(nome === null) return;
+  const np = novoPerfilObj(nome.trim() || ("Perfil " + (store.profiles.length + 1)));
+  store.profiles.push(np);
+  store.activeId = np.id;
+  cur = 0;
+  save();
+  renderPerfis();
+  draw("Novo perfil criado!");
+};
+$('btn-importar').onclick = () => {
+  if(store.profiles.length >= MAX_PERFIS){
+    alert("Limite de 3 perfis atingido. Apague um antes de importar.");
+    return;
+  }
+  try{
+    const imp = decodePerfil($('inp-import-link').value);
+    store.profiles.push(imp);
+    store.activeId = imp.id;
+    $('inp-import-link').value = '';
+    save();
+    renderPerfis();
+    draw("Perfil \"" + imp.owner + "\" importado!");
+  }catch(e){
+    alert("Link ou código inválido.");
+  }
+};
+
+function renderEditorExs(){
+  const wrap = $('editor-exs');
+  wrap.innerHTML = '';
+  draftExs.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'ex-editor';
+    card.innerHTML = `
+      <div class="ex-top">
+        <b>Exercício ${idx + 1}</b>
+        <div class="mini-btns">
+          <button type="button" data-act="up">↑</button>
+          <button type="button" data-act="down">↓</button>
+          <button type="button" data-act="del" class="perigo">✕</button>
+        </div>
+      </div>
+      <div>
+        <label>Nome do exercício</label>
+        <input type="text" data-field="n" value="${escapeAttr(item.n)}" placeholder="Ex.: Supino inclinado">
+      </div>
+      <div class="grid-4">
+        <div>
+          <label>Séries</label>
+          <input type="number" min="1" max="20" data-field="series" value="${escapeAttr(item.series ?? 3)}">
+        </div>
+        <div>
+          <label>Reps</label>
+          <input type="text" data-field="reps" value="${escapeAttr(item.reps || '')}" placeholder="10–12">
+        </div>
+        <div>
+          <label>Desc.(s)</label>
+          <input type="number" min="5" max="600" data-field="descanso" value="${escapeAttr(item.descanso ?? 60)}">
+        </div>
+        <div>
+          <label>Local</label>
+          <input type="text" list="locais-sugeridos" data-field="f" value="${escapeAttr(item.f || '')}" placeholder="Halteres">
+        </div>
+      </div>
+      <div>
+        <label>Carga / Observação (opcional)</label>
+        <input type="text" data-field="obs" value="${escapeAttr(item.obs || '')}" placeholder="Ex.: 20 kg cada lado">
+      </div>
+    `;
+    card.querySelectorAll('input').forEach(inp => {
+      inp.addEventListener('input', () => {
+        const field = inp.dataset.field;
+        if(field === 'series' || field === 'descanso'){
+          draftExs[idx][field] = parseInt(inp.value, 10) || (field === 'series' ? 1 : 60);
+        } else {
+          draftExs[idx][field] = inp.value;
+        }
+      });
+    });
+    card.querySelector('[data-act="up"]').onclick = () => {
+      if(idx === 0) return;
+      [draftExs[idx-1], draftExs[idx]] = [draftExs[idx], draftExs[idx-1]];
+      renderEditorExs();
+    };
+    card.querySelector('[data-act="down"]').onclick = () => {
+      if(idx === draftExs.length - 1) return;
+      [draftExs[idx+1], draftExs[idx]] = [draftExs[idx], draftExs[idx+1]];
+      renderEditorExs();
+    };
+    card.querySelector('[data-act="del"]').onclick = () => {
+      draftExs.splice(idx, 1);
+      renderEditorExs();
+    };
+    wrap.append(card);
+  });
+}
+
+function escapeAttr(v){
+  return String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+}
+
+$('concluir').onclick = () => {
+  const p = perfilAtivo();
+  if(!p.days[cur].treino || p.days[cur].ex.length === 0){
+    p.nextDay = proximoDiaTreino(p, cur);
+    save();
+    cur = p.nextDay;
+    draw("Avançado para " + p.days[cur].d + ".");
+    return;
+  }
+  concluirDiaAtual();
+};
+
+$('zerar').onclick = () => {
+  const p = perfilAtivo();
+  if(askZerar){
+    Object.keys(timers).forEach(pararTimer);
+    p.done = {};
+    p.seriesDone = {};
+    save();
+    askZerar = false;
+    draw("Marcações da semana resetadas. Dias feitos continuam salvos.");
+    return;
+  }
+  askZerar = true;
+  draw("Toque em ✓ para resetar as marcações da semana (dias feitos ficam salvos).");
+};
+
+$('modo').onclick = () => {
+  store.escuro = !store.escuro;
+  save();
+  draw();
+};
+
+$('editar').onclick = () => {
+  const p = perfilAtivo();
+  const d = p.days[cur];
+  $('inp-nome').value = p.owner || 'NP-NewUser';
+  $('inp-dia-label').value = d.s || '';
+  $('inp-dia-titulo').value = d.t || '';
+  $('inp-is-treino').checked = d.treino !== false;
+  draftExs = JSON.parse(JSON.stringify(d.ex || []));
+  renderEditorExs();
+  $('modal').classList.add('aberto');
+};
+
+$('btn-add-ex').onclick = () => {
+  draftExs.push({ n: "", series: 3, reps: "10–12", descanso: 60, f: "Halteres", obs: "" });
+  renderEditorExs();
+};
+
+$('btn-fechar').onclick = () => $('modal').classList.remove('aberto');
+
+$('btn-salvar').onclick = () => {
+  const p = perfilAtivo();
+  p.owner = $('inp-nome').value.trim() || 'NP-NewUser';
+  const d = p.days[cur];
+  d.s = $('inp-dia-label').value.trim() || ('D'+(cur+1));
+  d.t = $('inp-dia-titulo').value.trim() || 'Treino';
+  d.treino = $('inp-is-treino').checked;
+  d.ex = draftExs.map(item => ({
+    n: (item.n || '').trim() || 'Exercício',
+    series: Math.max(1, parseInt(item.series, 10) || 1),
+    reps: (item.reps || '').trim(),
+    descanso: Math.max(5, parseInt(item.descanso, 10) || 60),
+    f: (item.f || '').trim(),
+    obs: (item.obs || '').trim()
+  }));
+  save();
+  $('modal').classList.remove('aberto');
+  draw("Plano salvo neste celular!");
+};
+
+$('btn-reset-contagem').onclick = () => {
+  const p = perfilAtivo();
+  p.startDate = null;
+  p.history = [];
+  p.nextDay = 0;
+  p.done = {};
+  p.seriesDone = {};
+  cur = 0;
+  save();
+  $('modal').classList.remove('aberto');
+  draw("Contagem reiniciada.");
+};
+
+$('btn-reset-modelo').onclick = () => {
+  const p = perfilAtivo();
+  const base = novoPerfilObj(p.owner);
+  p.days = base.days;
+  p.done = {};
+  p.seriesDone = {};
+  p.nextDay = 0;
+  cur = 0;
+  save();
+  $('modal').classList.remove('aberto');
+  draw("Dias limpos neste perfil.");
+};
+
+checarImportNaURL();
+cur = perfilAtivo().nextDay || 0;
+draw();
+</script>
+</body>
+</html>
