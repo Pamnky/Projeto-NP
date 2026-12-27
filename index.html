@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Treino do Mateus</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+body.escuro{background:#111;color:#fff}.escuro button{background:#111;border-color:#3a3a3a}.escuro .ex.ok{background:#1d3a0c;border-color:#58cc02}.escuro small{color:#bbb}.escuro .r{color:#c3a6ff}.escuro #barra{background:#3a3a3a}.escuro #tabs .on{background:#6b2fd6;border-color:#fff}.escuro #zerar{background:#58cc02;color:#111}#modo{min-width:44px;min-height:44px;margin-right:8px;background:#111;color:#fff;border-color:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:ui-rounded,system-ui,sans-serif;background:#fff;color:#111;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:480px;margin:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+button{font:inherit;color:inherit;cursor:pointer;border:2px solid #ddd;border-bottom-width:5px;border-radius:16px;background:#fff}
+#tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}#tabs button{height:46px;padding:0;font-size:13px;font-weight:800}
+#tabs .on,header{background:#6b2fd6;color:#fff;border-color:#111}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-radius:16px}h1{margin:0;font-size:26px}
+#zerar{background:#58cc02;color:#111;border-color:#2e7d00;padding:10px 12px;font-weight:800}
+#barra{height:16px;background:#e5e5e5;border-radius:8px;overflow:hidden}#cheio{height:100%;background:#58cc02}
+.ex{display:flex;gap:12px;align-items:center;text-align:left;padding:10px 12px;width:100%}.ex.ok{background:#eaffd9;border-color:#58cc02}
+.n{flex:1;font-weight:800}.r{text-align:right;font-weight:800;color:#6b2fd6;max-width:100px}small{display:block;font-size:13px;color:#555}
+#tabs{gap:3px}#modo,#zerar,.escuro #modo{flex:1;min-width:0;margin:0;padding:0;height:46px;font-size:18px;border-color:#111}.escuro #modo{border-color:#fff}
+.escuro #modo{background:#fff;color:#111;border-color:#6b2fd6}
+</style></head><body><main>
+<div id="barra"><div id="cheio"></div></div><div style="display:flex;gap:3px"><div id="tabs" style="flex:7"></div><button id="modo" aria-label="Alternar modo claro e escuro">☾</button><button id="zerar" aria-label="Zerar semana">↻</button></div>
+<header><h1 id="dia"></h1></header><div id="lista"></div>
+</main><script>
+const days=[{"s": "Seg", "d": "Segunda", "t": "Push: peito em foco", "ex": [{"n": "Supino inclinado", "r": "10–12", "f": "Halteres"}, {"n": "Supino reto", "r": "10–12", "f": "Barra ou máquina"}, {"n": "Peck deck", "r": "12–15", "f": "Máquina"}, {"n": "Crucifixo", "r": "12–15", "f": "Polia baixa para cima"}, {"n": "Desenvolvimento sentado", "r": "10", "f": "Halteres ou barra"}, {"n": "Elevação lateral", "r": "15", "f": "Polia ou halter"}, {"n": "Elevação frontal (2 séries)", "r": "12", "f": "Halteres ou polia"}, {"n": "Tríceps corda", "r": "12–15", "f": "Polia"}, {"n": "Tríceps testa", "r": "12", "f": "Polia"}, {"n": "Cardio moderado", "r": "30 min", "f": "Esteira, bike ou elíptico"}]}, {"s": "Ter", "d": "Terça", "t": "Pull: costas e bíceps", "ex": [{"n": "Puxada alta pronada", "r": "10–12", "f": "Máquina"}, {"n": "Remada apoiada no peito", "r": "10–12", "f": "Máquina"}, {"n": "Puxada neutra", "r": "12", "f": "▲"}, {"n": "Remada unilateral", "r": "10 por lado", "f": "Máquina"}, {"n": "Pulldown braço estendido", "r": "15", "f": "Polia ou máquina"}, {"n": "Crucifixo inverso", "r": "15", "f": "Máquina"}, {"n": "Elevação lateral (2 séries)", "r": "15", "f": "Halteres ou polia"}, {"n": "Rosca direta", "r": "12", "f": "Halter, barra ou polia"}, {"n": "Rosca martelo", "r": "12", "f": "Halteres"}, {"n": "Cardio moderado", "r": "30 min", "f": "Esteira, bike ou elíptico"}]}, {"s": "Qua", "d": "Quarta", "t": "Pernas A + abdômen", "ex": [{"n": "Agachamento", "r": "10", "f": "Livre, hack ou smith"}, {"n": "Leg press", "r": "12", "f": "45°"}, {"n": "Afundo búlgaro", "r": "8–10 por lado", "f": "180°"}, {"n": "Mesa flexora", "r": "12–15", "f": "Máquina"}, {"n": "Extensora", "r": "15 + drop na última", "f": "Máquina"}, {"n": "Panturrilha em pé", "r": "15", "f": "Máquina"}, {"n": "Elevação de pernas suspenso", "r": "10", "f": "Infra"}, {"n": "Abdominal", "r": "10", "f": "Máquina"}]}, {"s": "Qui", "d": "Quinta", "t": "Upper: peito em foco", "ex": [{"n": "Supino inclinado", "r": "12", "f": "Máquina"}, {"n": "Chest press", "r": "12", "f": "Máquina"}, {"n": "Crossover", "r": "12–15", "f": "Polia alta, de cima para baixo"}, {"n": "Remada baixa neutra", "r": "12", "f": "Máquina"}, {"n": "Puxada alta unilateral", "r": "12 por lado", "f": "Máquina"}, {"n": "Desenvolvimento máquina", "r": "10–12", "f": "Máquina"}, {"n": "Elevação lateral", "r": "15", "f": "Halteres"}, {"n": "Face pull", "r": "15", "f": "Polia"}, {"n": "Rosca martelo / Scott", "r": "12", "f": "Halteres ou máquina"}, {"n": "Tríceps pulley", "r": "12", "f": "Polia"}, {"n": "Cardio moderado", "r": "30 min", "f": "Esteira, bike ou elíptico"}]}, {"s": "Sex", "d": "Sexta", "t": "Pernas B", "ex": [{"n": "Agachamento belt squat", "r": "12–15", "f": "Máquina"}, {"n": "Leg press unilateral", "r": "12", "f": "45°"}, {"n": "Extensora", "r": "12 + drop em todas", "f": "Máquina"}, {"n": "Cadeira flexora (3 séries)", "r": "10–15", "f": "Máquina"}, {"n": "Elevação pélvica", "r": "15", "f": "Máquina"}, {"n": "Coice", "r": "15", "f": "Máquina"}, {"n": "Adutora", "r": "10", "f": "Máquina"}, {"n": "Abdutora", "r": "12", "f": "Máquina"}, {"n": "Panturrilha sentado", "r": "10", "f": "Máquina"}]}, {"s": "Sáb", "d": "Sábado", "t": "Peito inferior + Pull", "ex": [{"n": "Supino declinado (3 séries)", "r": "10–12", "f": "Máquina"}, {"n": "Supino reto", "r": "10–12", "f": "Máquina"}, {"n": "Puxada alta pronada", "r": "10–12", "f": "Máquina"}, {"n": "Remada apoiada no peito", "r": "10–12", "f": "Máquina"}, {"n": "Puxada neutra", "r": "12", "f": "▲"}, {"n": "Remada unilateral", "r": "10 por lado", "f": "Máquina"}, {"n": "Pulldown braço estendido", "r": "15", "f": "Polia ou máquina"}, {"n": "Crucifixo inverso", "r": "15", "f": "Máquina"}, {"n": "Elevação lateral", "r": "12–15", "f": "Polia"}, {"n": "Rosca direta", "r": "12", "f": "Halter, barra ou polia"}, {"n": "Rosca martelo", "r": "12", "f": "Halteres"}, {"n": "Cardio moderado", "r": "30 min", "f": "Esteira, bike ou elíptico"}]}, {"s": "Dom", "d": "Domingo", "t": "Descanso total", "ex": []}],starts='270104:2 270201:3 270301:4 270419:3 270426:4 270614:3 270621:4 270712:3 270719:4 270906:3 270913:4 271004:3 271011:4 271129:3'.split(' ');
+let i=(new Date().getDay()+6)%7,done={},ask=false;
+try{done=JSON.parse(localStorage.getItem('treino')||'{}')}catch(e){}
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem('treino',JSON.stringify(done))}catch(e){}};
+function draw(){
+const d=new Date(),t=(d.getFullYear()%100)*10000+(d.getMonth()+1)*100+d.getDate();
+const fase=starts.reduce((s,x)=>+x.split(':')[0]<=t?+x.split(':')[1]:s,2);
+$('tabs').innerHTML='';
+days.forEach((x,k)=>{const b=document.createElement('button');b.textContent=x.s;b.className=k===i?'on':'';b.onclick=()=>{i=k;ask=false;draw()};$('tabs').append(b)});
+$('dia').textContent=days[i].d;$('zerar').textContent=ask?'✓':'↻';
+const L=$('lista');L.style.cssText='display:flex;flex-direction:column;gap:10px';L.innerHTML=days[i].ex.length?'':'<p>Dia de descanso.</p>';
+let n=0;days[i].ex.forEach((e,k)=>{const key=i+'-'+k,ok=!!done[key];if(ok)n++;
+const lim=/ \((\d) séries\)/.exec(e.n),sets=e.n.startsWith('Cardio')?'':(lim?Math.min(+lim[1],fase):fase)+' séries';
+const b=document.createElement('button');b.className=ok?'ex ok':'ex';
+b.innerHTML=`<b>${ok?'✓':k+1}</b><span class="n">${e.n.replace(/ \(\d séries\)/,'')}<small>${e.f}</small></span><span class="r">${e.r}<small>${sets}</small></span>`;
+b.onclick=()=>{done[key]=!ok;save();draw()};L.append(b)});
+$('cheio').style.width=(days[i].ex.length?100*n/days[i].ex.length:0)+'%';}
+$('zerar').onclick=()=>{if(ask){done={};save()}ask=!ask;draw()};
+const modo=e=>{document.body.classList.toggle('escuro',e);$('modo').textContent=e?'☀':'☾'};
+try{modo(localStorage.getItem('escuro')==='1')}catch(e){}
+$('modo').onclick=()=>{const e=!document.body.classList.contains('escuro');modo(e);try{localStorage.setItem('escuro',e?'1':'0')}catch(x){}};
+draw();
+</script></body></html>
