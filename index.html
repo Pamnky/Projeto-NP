@@ -86,4 +86,847 @@ body.reordenando .ex.arrastando{animation:none;opacity:.95;transform:scale(1.03)
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.68);display:none;align-items:flex-end;justify-content:center;padding:8px;z-index:20}
 .modal.aberto{display:flex}
 .box{background:#fff;color:#111;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
-body
+body:not(.escuro) .box{background:#fff;color:#111}
+.escuro .box{background:#181818;color:#fff}
+.box label{font-size:12px;font-weight:800;display:block;margin-bottom:4px}
+.box input,.box select,.box textarea{width:100%;padding:9px 10px;border:2px solid #ccc;border-radius:10px;background:#fff;color:#111}
+body:not(.escuro) .box input,body:not(.escuro) .box select,body:not(.escuro) .box textarea{background:#fff;color:#111;border-color:#999}
+.escuro .box input,.escuro .box select,.escuro .box textarea{background:#222;color:#fff;border-color:#444}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid-4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px}
+.ex-editor,.perfil-item{border:2px solid #e2e2e2;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
+body:not(.escuro) .ex-editor,body:not(.escuro) .perfil-item{background:#fff;border-color:#c9c9c9}
+body:not(.escuro) .perfil-item.ativo{background:#f3efff;border-color:#6b2fd6}
+.escuro .ex-editor,.escuro .perfil-item{border-color:#333}
+.perfil-item.ativo{border-color:#6b2fd6;background:#f5f3ff}
+.escuro .perfil-item.ativo{border-color:#c3a6ff;background:#221836}
+.ex-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.mini-btns{display:flex;gap:4px}
+.mini-btns button{padding:5px 8px;border-radius:9px;border-bottom-width:2px;font-size:12px;font-weight:800}
+.linha-btns{display:flex;gap:8px;flex-wrap:wrap}
+.linha-btns button{flex:1;min-width:110px;padding:10px;font-weight:800}
+.prim,body:not(.escuro) .prim,.escuro .prim{background:#6b2fd6;color:#fff;border-color:#111}
+.escuro .prim{border-color:#fff}
+.sec,body:not(.escuro) .sec{background:#eef8e6;color:#1b5e00;border-color:#58cc02;font-weight:800;padding:10px}
+.escuro .sec{background:#1d3a0c;color:#b9ff85}
+.perigo,body:not(.escuro) .perigo{background:#ffecec;color:#a00;border-color:#d66}
+.escuro .perigo{background:#3a1616;color:#ff9a9a;border-color:#a33}
+.dica{font-size:12px;color:#555;margin:0}
+.escuro .dica{color:#bbb}
+.status-msg{font-size:12px;font-weight:700;color:#2e7d00;text-align:center;min-height:16px}
+.escuro .status-msg{color:#7ee63c}
+.check-inline{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.check-inline input{width:auto}
+.dias-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dia-toggle{padding:7px 2px;border-radius:10px;border-bottom-width:2px;font-size:11px;font-weight:800;text-align:center}
+.dia-toggle.folga{opacity:.65;border-style:dashed}
+
+.aba-bar{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.aba-btn{padding:9px;font-size:13px;font-weight:800;border-radius:12px}
+.aba-btn.ativa{background:#6b2fd6;color:#fff;border-color:#111}
+.escuro .aba-btn.ativa{border-color:#fff}
+.sheet-box{border:2px solid #6b2fd6;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;background:#faf8ff}
+body:not(.escuro) .sheet-box{background:#faf8ff}
+.escuro .sheet-box{background:#1b1529;border-color:#9f7aea}
+.sheet-csv{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:1.4;white-space:pre;overflow:auto;max-height:140px;padding:8px;border-radius:10px;border:1px solid #bbb;background:#fff;color:#111}
+.escuro .sheet-csv{background:#111;color:#e5e5e5;border-color:#444}
+.sheet-err{font-size:12px;font-weight:800;color:#b00020}
+.escuro .sheet-err{color:#ff8a8a}
+</style>
+</head>
+<body>
+<main>
+  <div id="barra"><div id="cheio"></div></div>
+
+  <div class="topo">
+    <div id="tabs"></div>
+    <button id="perfis-btn" class="acao" aria-label="Perfis e arquivo">👥</button>
+    <button id="editar" class="acao" aria-label="Editar perfil e treinos">✎</button>
+    <button id="modo" class="acao" aria-label="Alternar modo claro e escuro">☾</button>
+    <button id="zerar" class="acao" aria-label="Resetar marcações da semana">↻</button>
+  </div>
+
+  <div id="stats">
+    <div class="card"><b id="st-jornada">—</b><small id="st-jornada-lbl">Aguardando 1º</small></div>
+    <div class="card"><b id="st-feitos">0</b><small>Dias treinados</small></div>
+    <div class="card"><b id="st-off">0</b><small>Sem treinar</small></div>
+  </div>
+
+  <header>
+    <div>
+      <small id="owner-lbl"></small>
+      <h1 id="dia"></h1>
+      <small id="subtitulo"></small>
+    </div>
+    <button id="concluir" class="concluir-btn">Concluir dia</button>
+  </header>
+
+  <div id="status-msg" class="status-msg"></div>
+  <div id="lista"></div>
+</main>
+
+<div id="barra-ordem">
+  <button id="btn-cancelar-ordem" type="button">Cancelar</button>
+  <button id="btn-confirmar-ordem" type="button">Confirmar ordem</button>
+</div>
+
+<div id="modal-perfis" class="modal" role="dialog" aria-modal="true">
+  <div class="box">
+    <div class="ex-top">
+      <h2 style="margin:0;font-size:18px">Perfis (máx. 3)</h2>
+      <button id="btn-fechar-perfis" type="button" style="padding:6px 12px;font-weight:800">Fechar</button>
+    </div>
+
+    <div class="aba-bar">
+      <button id="aba-perfis" class="aba-btn ativa" type="button">Perfis & Link</button>
+      <button id="aba-planilha" class="aba-btn" type="button">Arquivo Planilha</button>
+    </div>
+
+    <div id="painel-perfis" style="display:flex;flex-direction:column;gap:10px">
+      <p class="dica">Cada perfil tem sua própria tabela de treinos e contagem.</p>
+      <div id="lista-perfis" style="display:flex;flex-direction:column;gap:8px"></div>
+      <button id="btn-novo-perfil" class="sec" type="button">+ Novo perfil</button>
+      <div>
+        <label for="inp-import-link">Importar perfil por link ou código</label>
+        <div class="linha-btns">
+          <input id="inp-import-link" type="text" placeholder="Cole o link compartilhado aqui" style="flex:2">
+          <button id="btn-importar" class="prim" type="button" style="flex:1">Importar</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="painel-planilha" class="sheet-box" style="display:none">
+      <div>
+        <label for="inp-sheet-file">Enviar arquivo exportado do Planilhas Google (.csv)</label>
+        <input id="inp-sheet-file" type="file" accept=".csv,.tsv,.txt,text/csv">
+      </div>
+      <label class="check-inline">
+        <input id="chk-substituir-ativo" type="checkbox">
+        <span>Substituir perfil ativo (se desmarcado, cria um novo perfil)</span>
+      </label>
+      <div class="linha-btns">
+        <button id="btn-importar-arquivo" class="prim" type="button">Importar arquivo</button>
+        <button id="btn-copiar-modelo" class="sec" type="button">Copiar CSV modelo</button>
+      </div>
+      <div id="sheet-feedback" class="sheet-err"></div>
+      <p class="dica">Formato livre: qualquer exercício, modo (máquina, halteres, livre...), descanso e dias de folga. Limite: até <b>10 exercícios por dia</b>.</p>
+      <div id="sheet-csv-preview" class="sheet-csv"></div>
+    </div>
+  </div>
+</div>
+
+<div id="modal" class="modal" role="dialog" aria-modal="true">
+  <div class="box">
+    <h2 style="margin:0;font-size:18px">Editar Treino</h2>
+    <div>
+      <label for="inp-nome">Nome do perfil</label>
+      <input id="inp-nome" type="text" placeholder="NP-NewUser">
+    </div>
+
+    <div>
+      <label>Dias de treino / descanso (toque para alternar)</label>
+      <div id="dias-folga-editor" class="dias-grid"></div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <label for="inp-dia-label">Nome curto do dia</label>
+        <input id="inp-dia-label" type="text" placeholder="Ex.: Seg ou Treino A">
+      </div>
+      <div>
+        <label for="inp-dia-titulo">Título do treino</label>
+        <input id="inp-dia-titulo" type="text" placeholder="Ex.: Peito e tríceps">
+      </div>
+    </div>
+
+    <label class="check-inline">
+      <input id="inp-is-treino" type="checkbox">
+      <span>Este dia é dia de treino (desmarque para Descanso)</span>
+    </label>
+
+    <div id="editor-exs" style="display:flex;flex-direction:column;gap:8px"></div>
+
+    <button id="btn-add-ex" class="sec" type="button">+ Adicionar exercício (máx. 10)</button>
+
+    <div class="linha-btns">
+      <button id="btn-salvar" class="prim" type="button">Salvar tudo</button>
+      <button id="btn-fechar" type="button">Fechar</button>
+    </div>
+
+    <div class="linha-btns">
+      <button id="btn-reset-contagem" class="perigo" type="button">Zerar contagem</button>
+      <button id="btn-reset-modelo" class="perigo" type="button">Limpar dias</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const MAX_PERFIS = 3;
+const MAX_EX_POR_DIA = 10;
+const STORE_KEY = 'np_perfis_v4';
+const COOLDOWN_MS = 24 * 60 * 60 * 1000;
+const $ = id => document.getElementById(id);
+
+const MODELO_CSV = [
+  'pessoa,dia,treino,descanso_dia,exercicio,series,repeticoes,descanso,equipamento,obs',
+  'Mateus,Segunda,Peito e triceps,nao,Supino inclinado,4,8-12,90s,halteres,cadencia controlada',
+  'Mateus,Segunda,Peito e triceps,nao,Paralelas,3,ate falha,2m,livre,',
+  'Mateus,Terca,,sim,,,,recuperacao',
+  'Mateus,Quarta,Costas,nao,Remada baixa,3,10-15,75,maquina,'
+].join('\n');
+
+function novoPerfilObj(nome = "NP-NewUser"){
+  return {
+    id: 'p_' + Date.now() + '_' + Math.floor(Math.random()*9999),
+    owner: nome,
+    days: [
+      {s:"Seg",d:"Dia 1",t:"Treino 1",treino:true,ex:[]},
+      {s:"Ter",d:"Dia 2",t:"Treino 2",treino:true,ex:[]},
+      {s:"Qua",d:"Dia 3",t:"Treino 3",treino:true,ex:[]},
+      {s:"Qui",d:"Dia 4",t:"Treino 4",treino:true,ex:[]},
+      {s:"Sex",d:"Dia 5",t:"Treino 5",treino:true,ex:[]},
+      {s:"Sáb",d:"Dia 6",t:"Treino 6",treino:true,ex:[]},
+      {s:"Dom",d:"Desc.",t:"Descanso",treino:false,ex:[]}
+    ],
+    done: {}, doneAt: {}, seriesDone: {}, startDate: null, history: [], nextDay: 0
+  };
+}
+
+function hojeISO(){
+  const d = new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function diffDias(isoA, isoB){
+  const a = new Date(isoA+'T00:00:00'), b = new Date(isoB+'T00:00:00');
+  return Math.max(0, Math.round((b - a) / 86400000));
+}
+function diasDescansoEntre(p, isoA, isoB){
+  if(!isoA || !isoB || isoA >= isoB) return 0;
+  const folgas = new Set(p.days.map((d, idx) => d.treino === false ? idx : -1).filter(idx => idx >= 0));
+  if(!folgas.size) return 0;
+  let extra = 0;
+  const curD = new Date(isoA+'T00:00:00'), endD = new Date(isoB+'T00:00:00');
+  curD.setDate(curD.getDate() + 1);
+  while(curD <= endD){
+    if(folgas.has((curD.getDay() + 6) % 7)) extra++;
+    curD.setDate(curD.getDate() + 1);
+  }
+  return extra;
+}
+function tempoRestante24h(p, dayIdx){
+  const ts = p.doneAt && p.doneAt[String(dayIdx)];
+  return ts ? Math.max(0, COOLDOWN_MS - (Date.now() - ts)) : 0;
+}
+function formatDuracao(ms){
+  const totalMin = Math.ceil(ms / 60000);
+  const h = Math.floor(totalMin / 60), m = totalMin % 60;
+  return h > 0 ? `${h}h ${m}min` : `${m}min`;
+}
+
+function loadStore(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(raw){
+      const p = JSON.parse(raw);
+      if(Array.isArray(p.profiles) && p.profiles.length > 0) return p;
+    }
+  }catch(e){}
+  const inicial = novoPerfilObj("NP-NewUser");
+  return { activeId: inicial.id, escuro: false, profiles: [inicial] };
+}
+
+let store = loadStore(), cur = 0, openExKey = null, timers = {}, askZerar = false, draftExs = [], draftTreinoFlags = [];
+let reorderMode = false, reorderList = [], dragIdx = -1, holdTimer = null, dragStartY = 0, suppressClick = false;
+
+function perfilAtivo(){
+  let p = store.profiles.find(x => x.id === store.activeId);
+  if(!p){ p = store.profiles[0]; store.activeId = p.id; }
+  p.seriesDone = p.seriesDone || {}; p.done = p.done || {}; p.doneAt = p.doneAt || {};
+  return p;
+}
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(store)); }catch(e){} }
+function encodePerfil(p){ return btoa(unescape(encodeURIComponent(JSON.stringify({ owner: p.owner, days: p.days })))); }
+function decodePerfil(str){
+  let code = str.trim();
+  const idx = code.indexOf('#perfil=');
+  if(idx >= 0) code = code.slice(idx + 8);
+  const obj = JSON.parse(decodeURIComponent(escape(atob(code))));
+  if(!obj || !Array.isArray(obj.days) || obj.days.length !== 7) throw new Error('inválido');
+  const p = novoPerfilObj(obj.owner || 'NP-NewUser');
+  p.days = obj.days.map(d => ({ ...d, ex: (d.ex || []).slice(0, MAX_EX_POR_DIA) }));
+  return p;
+}
+
+/* --- LEITURA LIVRE E FLEXÍVEL DE ARQUIVO CSV/TSV --- */
+function normalizarChave(s){
+  return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+}
+function detectarSeparador(text){
+  const primeiraLinha = text.split(/\r?\n/)[0] || '';
+  const tabs = (primeiraLinha.match(/\t/g) || []).length;
+  const pv = (primeiraLinha.match(/;/g) || []).length;
+  const vg = (primeiraLinha.match(/,/g) || []).length;
+  if(tabs > vg && tabs >= pv) return '\t';
+  if(pv > vg) return ';';
+  return ',';
+}
+function parseCSV(text){
+  const sep = detectarSeparador(text);
+  const rows = [];
+  let row = [], val = '', inQuotes = false;
+  for(let i = 0; i < text.length; i++){
+    const ch = text[i], next = text[i+1];
+    if(ch === '"' && inQuotes && next === '"'){ val += '"'; i++; continue; }
+    if(ch === '"'){ inQuotes = !inQuotes; continue; }
+    if(ch === sep && !inQuotes){ row.push(val.trim()); val = ''; continue; }
+    if((ch === '\n' || ch === '\r') && !inQuotes){
+      if(ch === '\r' && next === '\n') i++;
+      row.push(val.trim());
+      if(row.some(c => c !== '')) rows.push(row);
+      row = []; val = ''; continue;
+    }
+    val += ch;
+  }
+  if(val.length || row.length){ row.push(val.trim()); if(row.some(c => c !== '')) rows.push(row); }
+  return rows;
+}
+function resolverDiaIdx(raw){
+  const s = normalizarChave(raw);
+  if(/^[0-6]$/.test(s)) return parseInt(s, 10);
+  if(/^d[1-7]$/.test(s)) return parseInt(s.slice(1), 10) - 1;
+  const mapa = {
+    seg:0, segunda:0, segunda_feira:0, mon:0, monday:0,
+    ter:1, terca:1, terca_feira:1, tue:1, tuesday:1,
+    qua:2, quarta:2, quarta_feira:2, wed:2, wednesday:2,
+    qui:3, quinta:3, quinta_feira:3, thu:3, thursday:3,
+    sex:4, sexta:4, sexta_feira:4, fri:4, friday:4,
+    sab:5, sabado:5, sat:5, saturday:5,
+    dom:6, domingo:6, sun:6, sunday:6
+  };
+  return mapa[s] ?? -1;
+}
+function parseDescansoSegundos(raw){
+  const s = String(raw || '').trim().toLowerCase();
+  if(!s) return 60;
+  let total = 0;
+  const minMatch = s.match(/(\d+)\s*m/);
+  const secMatch = s.match(/(\d+)\s*s/);
+  if(minMatch || secMatch){
+    if(minMatch) total += parseInt(minMatch[1], 10) * 60;
+    if(secMatch) total += parseInt(secMatch[1], 10);
+    return Math.max(5, Math.min(600, total));
+  }
+  const num = parseInt(s.replace(/[^\d]/g, ''), 10);
+  return Number.isNaN(num) ? 60 : Math.max(5, Math.min(600, num));
+}
+function ehDescanso(raw){
+  const s = normalizarChave(raw);
+  return ['sim','s','yes','y','true','1','descanso','folga','off','rest'].includes(s);
+}
+function pegarColuna(line, headers, aliases){
+  for(const alias of aliases){
+    const i = headers.indexOf(alias);
+    if(i >= 0 && line[i] !== undefined && String(line[i]).trim() !== '') return String(line[i]).trim();
+  }
+  return '';
+}
+
+function montarPerfilDeCSV(csvText){
+  const rows = parseCSV(csvText);
+  if(rows.length < 2) throw new Error('O arquivo está vazio.');
+  const headers = rows[0].map(normalizarChave);
+  const base = novoPerfilObj('NP-NewUser');
+  let cortesPorLimite = 0;
+
+  for(let r = 1; r < rows.length; r++){
+    const line = rows[r];
+    const pessoa = pegarColuna(line, headers, ['pessoa','perfil','perfil_nome','nome','aluno','owner']);
+    if(pessoa) base.owner = pessoa;
+
+    const diaRaw = pegarColuna(line, headers, ['dia','dia_da_semana','dia_idx','dia_curto','semana','day']);
+    const dIdx = resolverDiaIdx(diaRaw);
+    if(dIdx < 0) continue;
+    const day = base.days[dIdx];
+
+    const nomeTreino = pegarColuna(line, headers, ['treino','nome_treino','titulo','foco','grupo','workout']);
+    const descansoDiaRaw = pegarColuna(line, headers, ['descanso_dia','descanso','folga','e_descanso','is_rest','rest']);
+    const exercicio = pegarColuna(line, headers, ['exercicio','exerc','movimento','exercise','nome_exercicio']);
+    const obs = pegarColuna(line, headers, ['obs','observacao','observacoes','nota','notas','carga']);
+
+    if(descansoDiaRaw && ehDescanso(descansoDiaRaw)){
+      day.treino = false;
+      day.t = nomeTreino || 'Descanso';
+      day.ex = [];
+      continue;
+    }
+
+    if(nomeTreino && normalizarChave(nomeTreino) !== 'descanso'){
+      day.treino = true;
+      day.t = nomeTreino;
+    } else if(!exercicio && normalizarChave(nomeTreino) === 'descanso'){
+      day.treino = false;
+      day.t = 'Descanso';
+      continue;
+    }
+
+    if(exercicio){
+      day.treino = true;
+      if(day.ex.length >= MAX_EX_POR_DIA){ cortesPorLimite++; continue; }
+      const seriesRaw = pegarColuna(line, headers, ['series','serie','sets']);
+      const repsRaw = pegarColuna(line, headers, ['repeticoes','reps','rep','volume']);
+      const descRaw = pegarColuna(line, headers, ['tempo_descanso','descanso_s','intervalo','pausa','rest_s','descanso']);
+      const modoRaw = pegarColuna(line, headers, ['equipamento','modo','como_fazer','execucao','local','aparelho','tipo']);
+      day.ex.push({
+        n: exercicio,
+        series: Math.max(1, Math.min(20, parseInt(seriesRaw, 10) || 3)),
+        reps: repsRaw || '10-12',
+        descanso: parseDescansoSegundos(descRaw),
+        f: modoRaw || '',
+        obs
+      });
+    }
+  }
+  return { perfil: base, cortesPorLimite };
+}
+
+async function importarArquivoPlanilha(){
+  const fb = $('sheet-feedback');
+  const file = $('inp-sheet-file').files[0];
+  fb.textContent = '';
+  if(!file){ fb.textContent = 'Selecione um arquivo .csv exportado do Planilhas Google.'; return; }
+  const nomeLower = file.name.toLowerCase();
+  if(!nomeLower.endsWith('.csv') && !nomeLower.endsWith('.tsv') && !nomeLower.endsWith('.txt')){
+    fb.textContent = 'Envie um arquivo .csv (ou .tsv/.txt) exportado do Planilhas Google.';
+    return;
+  }
+  try{
+    const rawText = await file.text();
+    const { perfil: importado, cortesPorLimite } = montarPerfilDeCSV(rawText);
+    const substituirAtivo = $('chk-substituir-ativo').checked;
+
+    if(substituirAtivo){
+      const atual = perfilAtivo();
+      atual.owner = importado.owner; atual.days = importado.days;
+      atual.done = {}; atual.doneAt = {}; atual.seriesDone = {}; atual.nextDay = 0;
+    } else {
+      if(store.profiles.length >= MAX_PERFIS){
+        throw new Error('Limite de 3 perfis atingido. Marque "Substituir perfil ativo" ou apague um perfil.');
+      }
+      store.profiles.push(importado);
+      store.activeId = importado.id;
+    }
+    save();
+    cur = diaInicialApp(perfilAtivo());
+    $('inp-sheet-file').value = '';
+    $('modal-perfis').classList.remove('aberto');
+    const avisoCorte = cortesPorLimite > 0 ? ` (${cortesPorLimite} extra(s) ignorados pelo limite de 10/dia)` : '';
+    draw(`Arquivo "${perfilAtivo().owner}" importado!${avisoCorte}`);
+  }catch(err){
+    fb.textContent = err.message || 'Erro ao ler o arquivo.';
+  }
+}
+
+function checarImportNaURL(){
+  if(location.hash && location.hash.startsWith('#perfil=')){
+    try{
+      const imp = decodePerfil(location.hash);
+      if(store.profiles.length >= MAX_PERFIS){
+        alert("Você já tem 3 perfis salvos. Apague um em 👥 para importar " + imp.owner + ".");
+      } else if(confirm("Importar o perfil compartilhado \"" + imp.owner + "\"?")){
+        store.profiles.push(imp); store.activeId = imp.id; save();
+      }
+      history.replaceState(null, '', location.pathname + location.search);
+    }catch(e){}
+  }
+}
+
+function proximoDiaTreino(p, fromIdx){
+  for(let step = 1; step <= p.days.length; step++){
+    const idx = (fromIdx + step) % p.days.length;
+    if(p.days[idx].treino !== false) return idx;
+  }
+  return fromIdx;
+}
+
+function ehPerfilNovoSemTreino(perfil){
+  const semHistorico = !perfil.startDate && (!perfil.history || perfil.history.length === 0);
+  const semExercicios = !(perfil.days || []).some(d => Array.isArray(d.ex) && d.ex.length > 0);
+  return semHistorico && semExercicios;
+}
+
+function diaSemanaAtualIdx(){
+  return (new Date().getDay() + 6) % 7;
+}
+
+function diaInicialApp(perfil){
+  if(ehPerfilNovoSemTreino(perfil)) return 0;
+  const hojeIdx = diaSemanaAtualIdx();
+  const diaHoje = perfil.days[hojeIdx];
+  if(diaHoje && diaHoje.treino === false) return proximoDiaTreino(perfil, hojeIdx);
+  return hojeIdx;
+}
+
+function concluirDiaAtual(){
+  const p = perfilAtivo(), diaObj = p.days[cur];
+  if(diaObj.treino === false){ draw("Dia de descanso não precisa ser concluído."); return; }
+  const restMs = tempoRestante24h(p, cur);
+  if(restMs > 0){ draw("Treino em espera de 24h. Aguarde " + formatDuracao(restMs) + " para repetir."); return; }
+  const hj = hojeISO();
+  if(!p.startDate) p.startDate = hj;
+  if(!p.history.includes(hj)) p.history.push(hj);
+  p.doneAt[String(cur)] = Date.now();
+  diaObj.ex.forEach((e, k) => {
+    p.done[cur+'-'+k] = true;
+    const totalS = Math.max(1, parseInt(e.series, 10) || 1);
+    for(let s = 0; s < totalS; s++) p.seriesDone[cur+'-'+k+'-'+s] = true;
+  });
+  p.nextDay = proximoDiaTreino(p, cur);
+  save();
+  draw("Treino concluído! Próximo dia sugerido: " + p.days[p.nextDay].d + ".");
+}
+
+function pararTimer(sKey){ if(timers[sKey]){ clearInterval(timers[sKey].id); delete timers[sKey]; } }
+function iniciarOuReiniciarTimer(sKey, segundos){
+  pararTimer(sKey);
+  const seg = Math.max(5, parseInt(segundos, 10) || 60);
+  timers[sKey] = {
+    left: seg, total: seg,
+    id: setInterval(() => {
+      if(!timers[sKey]) return;
+      timers[sKey].left--;
+      const el = document.querySelector(`[data-timer="${sKey}"]`);
+      if(el) el.textContent = formatSeg(timers[sKey].left);
+      if(timers[sKey].left <= 0){
+        pararTimer(sKey);
+        if(navigator.vibrate) try{ navigator.vibrate([120,80,120]); }catch(e){}
+        const box = document.querySelector(`[data-skey="${sKey}"]`);
+        if(box) box.classList.remove('running');
+        if(el) el.textContent = 'Pronto!';
+      }
+    }, 1000)
+  };
+  draw();
+}
+
+function concluirSerie(exIdx, sIdx, totalSeries){
+  const p = perfilAtivo();
+  const restMs = tempoRestante24h(p, cur);
+  if(restMs > 0){ draw("Aguarde " + formatDuracao(restMs) + " para repetir este treino."); return; }
+  const exKey = cur + '-' + exIdx, sKey = exKey + '-' + sIdx;
+  pararTimer(sKey);
+  p.seriesDone[sKey] = true;
+  let feitas = 0;
+  for(let s = 0; s < totalSeries; s++) if(p.seriesDone[exKey + '-' + s]) feitas++;
+  if(feitas === totalSeries){
+    p.done[exKey] = true;
+    const diaObj = p.days[cur];
+    const todosFeitos = diaObj.ex.length > 0 && diaObj.ex.every((_, idx) => !!p.done[cur+'-'+idx]);
+    save();
+    if(todosFeitos){ concluirDiaAtual(); return; }
+  } else save();
+  draw();
+}
+
+function formatSeg(s){ const m = Math.floor(s/60), r = s%60; return m > 0 ? `${m}:${String(r).padStart(2,'0')}` : `${r}s`; }
+
+function ativarReordenacao(){
+  const p = perfilAtivo();
+  if(reorderMode || (p.days[cur].ex || []).length < 2) return;
+  reorderMode = true; openExKey = null;
+  reorderList = p.days[cur].ex.map((e, k) => ({ ex: e, ok: !!p.done[cur+'-'+k] }));
+  document.body.classList.add('reordenando'); $('barra-ordem').classList.add('ativo');
+  if(navigator.vibrate) try{ navigator.vibrate(25); }catch(e){}
+  draw("Arraste os exercícios para mudar a ordem e toque em Confirmar.");
+}
+function encerrarReordenacao(confirmar){
+  const p = perfilAtivo();
+  if(confirmar){
+    p.days[cur].ex = reorderList.map(i => i.ex);
+    reorderList.forEach((i, k) => { if(i.ok) p.done[cur+'-'+k] = true; else delete p.done[cur+'-'+k]; });
+    save();
+  }
+  reorderMode = false; dragIdx = -1; reorderList = [];
+  document.body.classList.remove('reordenando'); $('barra-ordem').classList.remove('ativo');
+  draw(confirmar ? "Nova ordem salva!" : "Reordenação cancelada.");
+}
+$('btn-confirmar-ordem').onclick = () => encerrarReordenacao(true);
+$('btn-cancelar-ordem').onclick = () => encerrarReordenacao(false);
+
+function moverNoArraste(clientY){
+  if(dragIdx < 0) return;
+  const cards = Array.from($('lista').querySelectorAll('.ex'));
+  for(let k = 0; k < cards.length; k++){
+    if(k === dragIdx) continue;
+    const rect = cards[k].getBoundingClientRect(), meio = rect.top + rect.height / 2;
+    if((dragIdx < k && clientY > meio) || (dragIdx > k && clientY < meio)){
+      const [item] = reorderList.splice(dragIdx, 1);
+      reorderList.splice(k, 0, item); dragIdx = k; renderLista(true); break;
+    }
+  }
+}
+
+function renderLista(preserveDragging=false){
+  const p = perfilAtivo(), L = $('lista'), diaObj = p.days[cur];
+  const itens = reorderMode ? reorderList : diaObj.ex.map((e, k) => ({ ex: e, ok: !!p.done[cur+'-'+k] }));
+  if(diaObj.treino === false){
+    L.innerHTML = '<p class="dica" style="text-align:center">Dia de descanso: não precisa concluir e não conta como falta.</p>';
+    $('cheio').style.width = '0%'; return;
+  }
+  L.innerHTML = itens.length ? '' : '<p class="dica" style="text-align:center">Nenhum exercício cadastrado. Toque em ✎ para adicionar.</p>';
+  const restMs = tempoRestante24h(p, cur);
+  let n = 0;
+  itens.forEach((item, k) => {
+    const e = item.ex, ok = item.ok, exKey = cur + '-' + k;
+    if(ok) n++;
+    const wrap = document.createElement('div'); wrap.className = 'ex-wrap';
+    const b = document.createElement('button'); b.type = 'button';
+    b.className = 'ex' + (ok ? ' ok' : '') + (reorderMode && preserveDragging && k === dragIdx ? ' arrastando' : '');
+    const meta = [e.f, e.obs].filter(Boolean).join(' • ');
+    const totalSeries = Math.max(1, parseInt(e.series, 10) || 1);
+    const descSeg = Math.max(5, parseInt(e.descanso, 10) || 60);
+    const lockTag = restMs > 0 ? ` • 24h (${formatDuracao(restMs)})` : '';
+    b.innerHTML = `<span class="grip">☰</span><b>${ok ? '✓' : k+1}</b><span class="n">${e.n}<small>${meta}${lockTag}</small></span><span class="r">${totalSeries}x ${e.reps || ''}<small>${descSeg}s desc.</small></span>`;
+
+    b.addEventListener('pointerdown', ev => {
+      if(diaObj.ex.length < 2) return;
+      dragStartY = ev.clientY;
+      if(reorderMode){ dragIdx = k; suppressClick = true; b.classList.add('arrastando'); try{ b.setPointerCapture(ev.pointerId); }catch(err){} return; }
+      holdTimer = setTimeout(() => { suppressClick = true; dragIdx = k; ativarReordenacao(); try{ b.setPointerCapture(ev.pointerId); }catch(err){} }, 1500);
+    });
+    b.addEventListener('pointermove', ev => {
+      if(holdTimer && Math.abs(ev.clientY - dragStartY) > 10){ clearTimeout(holdTimer); holdTimer = null; }
+      if(reorderMode && dragIdx >= 0){ ev.preventDefault(); moverNoArraste(ev.clientY); }
+    });
+    const soltar = () => { if(holdTimer){ clearTimeout(holdTimer); holdTimer = null; } if(reorderMode && dragIdx >= 0){ dragIdx = -1; renderLista(false); } };
+    b.addEventListener('pointerup', soltar); b.addEventListener('pointercancel', soltar);
+    b.onclick = () => { if(suppressClick || reorderMode){ suppressClick = false; return; } openExKey = (openExKey === exKey) ? null : exKey; draw(); };
+    wrap.append(b);
+
+    if(!reorderMode && openExKey === exKey){
+      const sb = document.createElement('div'); sb.className = 'series-box';
+      for(let s = 0; s < totalSeries; s++){
+        const sKey = exKey + '-' + s, sDone = !!p.seriesDone[sKey], tObj = timers[sKey];
+        const sEl = document.createElement('div');
+        sEl.className = 'serie-item' + (sDone ? ' done' : '') + (tObj ? ' running' : '');
+        sEl.dataset.skey = sKey;
+        sEl.innerHTML = `<span>${sDone ? '✓ ' : ''}Série ${s+1} de ${totalSeries}</span><span class="serie-hint">${sDone ? 'Concluída' : '← reinicia • → conclui'}</span><span class="serie-timer" data-timer="${sKey}">${tObj ? formatSeg(tObj.left) : (sDone ? 'OK' : descSeg+'s')}</span>`;
+        let sx = 0, moved = false;
+        sEl.addEventListener('pointerdown', ev => { sx = ev.clientX; moved = false; });
+        sEl.addEventListener('pointermove', ev => { const dx = ev.clientX - sx; if(Math.abs(dx) > 10){ moved = true; sEl.style.transform = `translateX(${Math.max(-90, Math.min(90, dx))}px)`; } });
+        const finishSwipe = ev => {
+          const dx = ev.clientX - sx; sEl.style.transform = '';
+          if(dx > 55) concluirSerie(k, s, totalSeries);
+          else if(dx < -55){
+            const waitMs = tempoRestante24h(p, cur);
+            if(waitMs > 0){ draw("Aguarde " + formatDuracao(waitMs) + " para repetir este treino."); return; }
+            delete p.seriesDone[sKey]; delete p.done[exKey]; save(); iniciarOuReiniciarTimer(sKey, descSeg);
+          } else if(!moved && !sDone) iniciarOuReiniciarTimer(sKey, descSeg);
+        };
+        sEl.addEventListener('pointerup', finishSwipe);
+        sEl.addEventListener('pointercancel', () => { sEl.style.transform = ''; });
+        sb.append(sEl);
+      }
+      wrap.append(sb);
+    }
+    L.append(wrap);
+  });
+  $('cheio').style.width = (itens.length ? 100 * n / itens.length : 0) + '%';
+}
+
+function draw(msg=""){
+  const p = perfilAtivo();
+  document.title = p.owner || "NP-NewUser";
+  document.body.classList.toggle('escuro', !!store.escuro);
+  $('modo').textContent = store.escuro ? '☀' : '☾';
+  const hj = hojeISO(), diaObj = p.days[cur], isDescanso = diaObj.treino === false;
+  if(p.startDate){
+    const ultimo = p.history[p.history.length - 1] || p.startDate;
+    const folgasNoMeio = diasDescansoEntre(p, ultimo, hj);
+    $('st-jornada').textContent = diffDias(p.startDate, hj) + 1;
+    $('st-jornada-lbl').textContent = 'Dia da jornada';
+    $('st-off').textContent = isDescanso ? 0 : Math.max(0, diffDias(ultimo, hj) - folgasNoMeio);
+  } else {
+    $('st-jornada').textContent = '—'; $('st-jornada-lbl').textContent = 'Aguardando 1º'; $('st-off').textContent = 0;
+  }
+  $('st-feitos').textContent = p.history.length;
+  const tabs = $('tabs'); tabs.innerHTML = '';
+  p.days.forEach((x, k) => {
+    const b = document.createElement('button');
+    b.textContent = x.s || ('D'+(k+1));
+    b.className = (k === cur ? 'on ' : '') + (x.treino === false ? 'rest' : '');
+    b.onclick = () => { if(reorderMode) return; cur = k; openExKey = null; askZerar = false; draw(); };
+    tabs.append(b);
+  });
+  const restMs = isDescanso ? 0 : tempoRestante24h(p, cur);
+  $('owner-lbl').textContent = p.owner || 'NP-NewUser';
+  $('dia').textContent = diaObj.d || ('Dia '+(cur+1));
+  $('subtitulo').textContent = (diaObj.t || '') + (isDescanso ? ' • Descanso' : (cur === p.nextDay ? ' • Sugerido' : ''));
+  const btnConcluir = $('concluir');
+  btnConcluir.disabled = isDescanso || restMs > 0;
+  btnConcluir.textContent = isDescanso ? 'Descanso' : (restMs > 0 ? '24h: ' + formatDuracao(restMs) : 'Concluir dia');
+  $('zerar').textContent = askZerar ? '✓' : '↻';
+  $('status-msg').textContent = msg;
+  renderLista(false);
+}
+
+function setAbaPerfis(aba){
+  const isSheet = aba === 'planilha';
+  $('aba-perfis').classList.toggle('ativa', !isSheet);
+  $('aba-planilha').classList.toggle('ativa', isSheet);
+  $('painel-perfis').style.display = isSheet ? 'none' : 'flex';
+  $('painel-planilha').style.display = isSheet ? 'flex' : 'none';
+  if(isSheet) $('sheet-csv-preview').textContent = MODELO_CSV;
+}
+
+function renderPerfis(){
+  const wrap = $('lista-perfis'); wrap.innerHTML = '';
+  store.profiles.forEach(p => {
+    const ativo = p.id === store.activeId;
+    const div = document.createElement('div');
+    div.className = 'perfil-item' + (ativo ? ' ativo' : '');
+    div.innerHTML = `<div class="ex-top"><b>${escapeAttr(p.owner)}${ativo ? ' (ativo)' : ''}</b><div class="mini-btns">${!ativo ? '<button type="button" data-act="usar">Usar</button>' : ''}<button type="button" data-act="share">Compartilhar</button><button type="button" data-act="del" class="perigo">Apagar</button></div></div><small>${p.history.length} dia(s) treinados • ${p.days.filter(d=>d.treino!==false).length} dias de treino</small>`;
+    const btnUsar = div.querySelector('[data-act="usar"]');
+    if(btnUsar) btnUsar.onclick = () => { store.activeId = p.id; cur = diaInicialApp(p); openExKey = null; save(); renderPerfis(); draw("Perfil alterado para " + p.owner + "."); };
+    div.querySelector('[data-act="share"]').onclick = async () => {
+      const link = location.origin + location.pathname + '#perfil=' + encodePerfil(p);
+      try{ await navigator.clipboard.writeText(link); alert("Link de compartilhamento copiado!"); }catch(e){ prompt("Copie o link:", link); }
+    };
+    div.querySelector('[data-act="del"]').onclick = () => {
+      if(store.profiles.length <= 1){ alert("Precisa existir pelo menos 1 perfil."); return; }
+      if(!confirm("Apagar o perfil \"" + p.owner + "\"?")) return;
+      store.profiles = store.profiles.filter(x => x.id !== p.id);
+      if(store.activeId === p.id) store.activeId = store.profiles[0].id;
+      cur = diaInicialApp(perfilAtivo()); save(); renderPerfis(); draw("Perfil apagado.");
+    };
+    wrap.append(div);
+  });
+  $('btn-novo-perfil').disabled = store.profiles.length >= MAX_PERFIS;
+}
+
+$('perfis-btn').onclick = () => { setAbaPerfis('perfis'); renderPerfis(); $('modal-perfis').classList.add('aberto'); };
+$('btn-fechar-perfis').onclick = () => $('modal-perfis').classList.remove('aberto');
+$('aba-perfis').onclick = () => setAbaPerfis('perfis');
+$('aba-planilha').onclick = () => setAbaPerfis('planilha');
+$('btn-importar-arquivo').onclick = importarArquivoPlanilha;
+$('btn-copiar-modelo').onclick = async () => {
+  try{ await navigator.clipboard.writeText(MODELO_CSV); $('sheet-feedback').textContent = 'CSV modelo copiado!'; }
+  catch(e){ $('sheet-feedback').textContent = 'Selecione o CSV abaixo e copie manualmente.'; }
+};
+
+$('btn-novo-perfil').onclick = () => {
+  if(store.profiles.length >= MAX_PERFIS) return;
+  const nome = prompt("Nome do novo perfil:", "Perfil " + (store.profiles.length + 1));
+  if(nome === null) return;
+  const np = novoPerfilObj(nome.trim() || ("Perfil " + (store.profiles.length + 1)));
+  store.profiles.push(np); store.activeId = np.id; cur = 0; save(); renderPerfis(); draw("Novo perfil criado!");
+};
+$('btn-importar').onclick = () => {
+  if(store.profiles.length >= MAX_PERFIS){ alert("Limite de 3 perfis atingido."); return; }
+  try{
+    const imp = decodePerfil($('inp-import-link').value);
+    store.profiles.push(imp); store.activeId = imp.id; $('inp-import-link').value = ''; save(); renderPerfis(); draw("Perfil \"" + imp.owner + "\" importado!");
+  }catch(e){ alert("Link ou código inválido."); }
+};
+
+function renderDiasFolgaEditor(){
+  const p = perfilAtivo(), wrap = $('dias-folga-editor'); wrap.innerHTML = '';
+  draftTreinoFlags.forEach((isTreino, idx) => {
+    const b = document.createElement('button'); b.type = 'button';
+    b.className = 'dia-toggle' + (!isTreino ? ' folga' : '');
+    b.textContent = (p.days[idx].s || ('D'+(idx+1))) + (isTreino ? '' : ' •');
+    b.onclick = () => { draftTreinoFlags[idx] = !draftTreinoFlags[idx]; if(idx === cur) $('inp-is-treino').checked = draftTreinoFlags[idx]; renderDiasFolgaEditor(); };
+    wrap.append(b);
+  });
+}
+
+function renderEditorExs(){
+  const wrap = $('editor-exs'); wrap.innerHTML = '';
+  draftExs.forEach((item, idx) => {
+    const card = document.createElement('div'); card.className = 'ex-editor';
+    card.innerHTML = `<div class="ex-top"><b>Exercício ${idx + 1}</b><div class="mini-btns"><button type="button" data-act="up">↑</button><button type="button" data-act="down">↓</button><button type="button" data-act="del" class="perigo">✕</button></div></div><div><label>Nome do exercício</label><input type="text" data-field="n" value="${escapeAttr(item.n)}"></div><div class="grid-4"><div><label>Séries</label><input type="number" min="1" max="20" data-field="series" value="${escapeAttr(item.series ?? 3)}"></div><div><label>Reps</label><input type="text" data-field="reps" value="${escapeAttr(item.reps || '')}"></div><div><label>Desc.(s)</label><input type="number" min="5" max="600" data-field="descanso" value="${escapeAttr(item.descanso ?? 60)}"></div><div><label>Modo/Local</label><input type="text" data-field="f" value="${escapeAttr(item.f || '')}"></div></div><div><label>Carga / Observação</label><input type="text" data-field="obs" value="${escapeAttr(item.obs || '')}"></div>`;
+    card.querySelectorAll('input').forEach(inp => inp.addEventListener('input', () => {
+      const f = inp.dataset.field;
+      draftExs[idx][f] = (f === 'series' || f === 'descanso') ? (parseInt(inp.value, 10) || (f === 'series' ? 1 : 60)) : inp.value;
+    }));
+    card.querySelector('[data-act="up"]').onclick = () => { if(idx > 0){ [draftExs[idx-1], draftExs[idx]] = [draftExs[idx], draftExs[idx-1]]; renderEditorExs(); } };
+    card.querySelector('[data-act="down"]').onclick = () => { if(idx < draftExs.length - 1){ [draftExs[idx+1], draftExs[idx]] = [draftExs[idx], draftExs[idx+1]]; renderEditorExs(); } };
+    card.querySelector('[data-act="del"]').onclick = () => { draftExs.splice(idx, 1); renderEditorExs(); };
+    wrap.append(card);
+  });
+  $('btn-add-ex').disabled = draftExs.length >= MAX_EX_POR_DIA;
+}
+function escapeAttr(v){ return String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+
+$('concluir').onclick = () => {
+  const p = perfilAtivo();
+  if(p.days[cur].treino === false){ draw("Dia de descanso não precisa ser concluído."); return; }
+  if(p.days[cur].ex.length === 0){
+    const restMs = tempoRestante24h(p, cur);
+    if(restMs > 0){ draw("Aguarde " + formatDuracao(restMs) + " para repetir este treino."); return; }
+    const hj = hojeISO();
+    if(!p.startDate) p.startDate = hj;
+    if(!p.history.includes(hj)) p.history.push(hj);
+    p.doneAt[String(cur)] = Date.now();
+    p.nextDay = proximoDiaTreino(p, cur);
+    save(); cur = p.nextDay; draw("Avançado para " + p.days[cur].d + "."); return;
+  }
+  concluirDiaAtual();
+};
+
+$('zerar').onclick = () => {
+  const p = perfilAtivo();
+  if(askZerar){ Object.keys(timers).forEach(pararTimer); p.done = {}; p.seriesDone = {}; save(); askZerar = false; draw("Marcações da semana resetadas."); return; }
+  askZerar = true; draw("Toque em ✓ para resetar as marcações da semana.");
+};
+$('modo').onclick = () => { store.escuro = !store.escuro; save(); draw(); };
+$('editar').onclick = () => {
+  const p = perfilAtivo(), d = p.days[cur];
+  $('inp-nome').value = p.owner || 'NP-NewUser';
+  $('inp-dia-label').value = d.s || '';
+  $('inp-dia-titulo').value = d.t || '';
+  draftTreinoFlags = p.days.map(x => x.treino !== false);
+  $('inp-is-treino').checked = draftTreinoFlags[cur];
+  $('inp-is-treino').onchange = () => { draftTreinoFlags[cur] = $('inp-is-treino').checked; renderDiasFolgaEditor(); };
+  renderDiasFolgaEditor();
+  draftExs = JSON.parse(JSON.stringify((d.ex || []).slice(0, MAX_EX_POR_DIA)));
+  renderEditorExs();
+  $('modal').classList.add('aberto');
+};
+$('btn-add-ex').onclick = () => {
+  if(draftExs.length >= MAX_EX_POR_DIA) return;
+  draftExs.push({ n: "", series: 3, reps: "10-12", descanso: 60, f: "", obs: "" });
+  renderEditorExs();
+};
+$('btn-fechar').onclick = () => $('modal').classList.remove('aberto');
+$('btn-salvar').onclick = () => {
+  const p = perfilAtivo();
+  p.owner = $('inp-nome').value.trim() || 'NP-NewUser';
+  p.days.forEach((day, idx) => {
+    const isTreino = draftTreinoFlags[idx] !== false;
+    day.treino = isTreino;
+    if(!isTreino && day.t === 'Treino ' + (idx + 1)) day.t = 'Descanso';
+    if(isTreino && day.t === 'Descanso') day.t = 'Treino ' + (idx + 1);
+  });
+  const d = p.days[cur];
+  d.s = $('inp-dia-label').value.trim() || ('D'+(cur+1));
+  d.t = $('inp-dia-titulo').value.trim() || (d.treino ? 'Treino' : 'Descanso');
+  d.treino = $('inp-is-treino').checked;
+  d.ex = draftExs.slice(0, MAX_EX_POR_DIA).map(item => ({
+    n: (item.n || '').trim() || 'Exercício',
+    series: Math.max(1, parseInt(item.series, 10) || 1),
+    reps: (item.reps || '').trim(),
+    descanso: Math.max(5, parseInt(item.descanso, 10) || 60),
+    f: (item.f || '').trim(),
+    obs: (item.obs || '').trim()
+  }));
+  save(); $('modal').classList.remove('aberto'); draw("Plano salvo neste celular!");
+};
+$('btn-reset-contagem').onclick = () => { const p = perfilAtivo(); p.startDate = null; p.history = []; p.nextDay = 0; p.done = {}; p.doneAt = {}; p.seriesDone = {}; cur = 0; save(); $('modal').classList.remove('aberto'); draw("Contagem reiniciada."); };
+$('btn-reset-modelo').onclick = () => { const p = perfilAtivo(); const base = novoPerfilObj(p.owner); p.days = base.days; p.done = {}; p.doneAt = {}; p.seriesDone = {}; p.nextDay = 0; cur = 0; save(); $('modal').classList.remove('aberto'); draw("Dias limpos neste perfil."); };
+
+checarImportNaURL();
+cur = diaInicialApp(perfilAtivo());
+draw();
+</script>
+</body>
+</html>
